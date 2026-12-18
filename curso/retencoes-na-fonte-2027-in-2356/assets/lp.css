@@ -1,0 +1,32 @@
+/* LP Retenções na Fonte 2027: cabeçalho, rodapé e formulário (o resto vem do CSS do site da Open, em curso.css) */
+.lp-nav-cta { padding: 10px 18px; gap: 10px; font-size: 16px; }
+.lp-oculta { display: none !important; }
+
+.site-footer { background: #010718; color: #b9cfe9; padding: 40px 16px; font-size: 15px; }
+.site-footer-in { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; }
+.site-footer .footer-logo { height: 44px; width: auto; filter: brightness(0) invert(1); margin-right: auto; }
+.site-footer a { color: #70d7ff; text-decoration: underline; text-underline-offset: 3px; }
+
+.lp-modal { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; background: rgba(1, 7, 24, 0.72); backdrop-filter: blur(4px); }
+.lp-modal[hidden] { display: none; }
+.lp-modal-cartao { position: relative; width: 100%; max-width: 448px; max-height: 90dvh; overflow: auto; border-radius: 16px; background: #fff; color: #010718; padding: 24px; outline: none; }
+@media (min-width: 768px) { .lp-modal-cartao { padding: 36px; } }
+.lp-modal-fechar { position: absolute; top: 10px; right: 14px; border: 0; background: none; font-size: 28px; line-height: 1; color: #435873; cursor: pointer; }
+.lp-modal-etiqueta { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #1264ad; }
+.lp-modal-titulo { margin: 8px 0 0; font-size: 24px; font-weight: 600; line-height: 1.2; }
+.lp-modal-sub { margin: 10px 0 18px; color: #435873; }
+#leadForm { display: grid; gap: 14px; }
+#leadForm .field { display: grid; gap: 6px; }
+#leadForm label { font-size: 15px; font-weight: 600; }
+#leadForm input, #leadForm select { width: 100%; border: 1px solid #c9d8ea; border-radius: 10px; padding: 11px 12px; font: inherit; color: inherit; background: #fff; }
+#leadForm input:focus, #leadForm select:focus { outline: 2px solid #1264ad; outline-offset: 1px; }
+#leadForm .err-msg { display: none; font-size: 13px; color: #c62828; }
+#leadForm .field.has-error .err-msg { display: block; }
+#leadForm .field.has-error input, #leadForm .field.has-error select { border-color: #c62828; }
+.lp-modal-enviar { margin-top: 6px; border: 0; border-radius: 6px; padding: 14px; font: inherit; font-size: 18px; font-weight: 600; cursor: pointer; color: #010718; background: linear-gradient(to right, #48c7fb, #8eeaff); }
+.lp-modal-enviar:hover { filter: brightness(1.1); }
+.lp-modal-privacidade { margin: 0; font-size: 13px; color: #435873; }
+.lp-modal-privacidade a { color: #1264ad; text-decoration: underline; }
+.form-success { display: none; padding: 12px 0; }
+.form-success.show { display: block; }
+.lead-form-error { margin: 4px 0 0; color: #c62828; font-size: 14px; }

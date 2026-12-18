@@ -7,7 +7,7 @@ const ROOT = path.join(__dirname, '..');
 // Pedido do marketing (PDF tela 8): cada LP deixa o visitante com so duas
 // opcoes, preencher o formulario ou sair. O rodape mantem razao social com
 // CNPJ e a politica de privacidade, e perde contatos, links e redes sociais.
-const PAGES = ['consultoria', 'consultoria/clinicas', 'consultoria/zfm', 'curso/reforma-tributaria'];
+const PAGES = ['consultoria', 'consultoria/clinicas', 'consultoria/zfm', 'curso/reforma-tributaria', 'curso/retencoes-na-fonte-2027-in-2356'];
 const PRIVACY = 'https://opentreinamentos.com.br/politica-de-privacidade/';
 
 PAGES.forEach(function (dir) {
