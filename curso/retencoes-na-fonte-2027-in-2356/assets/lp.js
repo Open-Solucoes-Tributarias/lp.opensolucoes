@@ -67,7 +67,18 @@
     var mostrar = !modalAberto && acoesTopo.getBoundingClientRect().bottom < 0 && agenda.getBoundingClientRect().top > window.innerHeight;
     fixa.classList.toggle('lp-oculta', !mostrar);
   }
-  function aoRolar() { corDaBarra(); barraFixa(); }
+  /* Cabeçalho: some ao rolar para baixo e volta ao rolar para cima (só uma classe, sem biblioteca) */
+  var navEl = document.getElementById('navbar');
+  var ultimoY = window.pageYOffset;
+  function cabecalho() {
+    var y = window.pageYOffset;
+    if (!navEl) return;
+    var dentro = navEl.contains(document.activeElement);
+    if (y < 80 || y < ultimoY - 4 || dentro || modalAberto) navEl.classList.remove('lp-nav-oculta');
+    else if (y > ultimoY + 4) navEl.classList.add('lp-nav-oculta');
+    ultimoY = y;
+  }
+  function aoRolar() { corDaBarra(); barraFixa(); cabecalho(); }
   window.addEventListener('scroll', aoRolar, { passive: true });
   window.addEventListener('resize', aoRolar);
   aoRolar();

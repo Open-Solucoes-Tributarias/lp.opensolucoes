@@ -69,3 +69,8 @@
   #field-email, #leadForm .lp-modal-enviar, #leadForm .lp-modal-privacidade, #leadForm .lead-form-error { grid-column: 1 / -1; }
 }
 }
+
+/* Cabeçalho que some ao rolar para baixo e volta ao rolar para cima */
+#navbar { transition: transform 0.3s ease; will-change: transform; }
+#navbar.lp-nav-oculta { transform: translateY(-130%) !important; animation: none !important; }
+@media (prefers-reduced-motion: reduce) { #navbar { transition: none; } }
