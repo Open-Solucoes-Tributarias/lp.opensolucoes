@@ -14,6 +14,7 @@ const LANDING_PAGES = [
   'consultoria/zfm',
   'curso/reforma-tributaria',
   'curso/retencoes-na-fonte',
+  'curso/retencoes-na-fonte-2027-in-2356',
 ];
 
 // Páginas que só precisam do pixel base + PageView (sem ViewContent).

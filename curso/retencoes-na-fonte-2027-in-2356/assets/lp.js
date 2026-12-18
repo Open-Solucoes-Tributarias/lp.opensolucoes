@@ -175,7 +175,7 @@
     modalAberto = true; barraFixa();
     cartao.focus();
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: 'formulario_aberto', formulario: 'lp-retencoes-na-fonte-2027-in-2356', cta_local: botao.getAttribute('data-cta') || '' });
+    window.dataLayer.push({ event: 'formulario_aberto', formulario: 'lp-retencoes-na-fonte-2027-in-2356', cta_local: (botao.getAttribute('data-cta') || '') + ':' + ((botao.closest('section') || {}).id || (botao.closest('nav') ? 'cabecalho' : 'barra-fixa')) });
   }
   function fechar() {
     overlay.hidden = true;
@@ -186,6 +186,13 @@
     modalAberto = false; barraFixa();
     if (origem) origem.focus();
   }
+  /* Evento do GTM quando o RD aceita o lead (o lead-form.js mostra a tela de sucesso) */
+  new MutationObserver(function () {
+    if (success.classList.contains('show')) {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'lead_enviado', formulario: 'lp-retencoes-na-fonte-2027-in-2356' });
+    }
+  }).observe(success, { attributes: true, attributeFilter: ['class'] });
   document.querySelectorAll('[data-open-modal]').forEach(function (b) {
     b.addEventListener('click', function () { abrir(b); });
   });
