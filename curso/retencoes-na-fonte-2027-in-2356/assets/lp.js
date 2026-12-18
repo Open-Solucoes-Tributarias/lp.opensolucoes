@@ -38,13 +38,15 @@
   function corDaBarra() {
     if (!barra) return;
     var y = barra.getBoundingClientRect().top + barra.offsetHeight / 2;
-    var escura = Array.prototype.some.call(document.querySelectorAll('[data-navbar-theme="dark"], .site-footer'), function (s) {
+    var escura = Array.prototype.some.call(document.querySelectorAll('[data-navbar-theme="dark"]'), function (s) {
       var r = s.getBoundingClientRect();
       return y >= r.top && y <= r.bottom;
     });
     ESCURA.forEach(function (c) { barra.classList.toggle(c, escura); });
     CLARA.forEach(function (c) { barra.classList.toggle(c, !escura); });
     if (logo) { logo.classList.toggle('brightness-0', escura); logo.classList.toggle('invert', escura); }
+    var nav = document.getElementById('navbar');
+    if (nav) nav.setAttribute('data-tema', escura ? 'escuro' : 'claro');
   }
 
   /* --- Barra fixa do celular: aparece entre o fim dos botões do topo e a seção de investimento --- */
@@ -61,6 +63,54 @@
   window.addEventListener('scroll', aoRolar, { passive: true });
   window.addEventListener('resize', aoRolar);
   aoRolar();
+
+  /* --- Biografia dos professores: pop-up (mesmo conteúdo do site) --- */
+  var bioAberta = null, bioOrigem = null;
+  function abrirBio(botao) {
+    var ov = document.querySelector('[data-bio-overlay="' + botao.getAttribute('data-bio') + '"]');
+    if (!ov) return;
+    bioOrigem = botao; bioAberta = ov;
+    ov.hidden = false;
+    document.body.style.overflow = 'hidden';
+    var d = ov.querySelector('[role="dialog"]');
+    if (d) d.focus({ preventScroll: true });
+  }
+  function fecharBio() {
+    if (!bioAberta) return;
+    bioAberta.hidden = true; bioAberta = null;
+    document.body.style.overflow = '';
+    if (bioOrigem) bioOrigem.focus();
+  }
+  document.querySelectorAll('[data-bio]').forEach(function (b) { b.addEventListener('click', function () { abrirBio(b); }); });
+  document.querySelectorAll('[data-bio-overlay]').forEach(function (ov) {
+    ov.addEventListener('click', function (e) { if (e.target === ov) fecharBio(); });
+    var x = ov.querySelector('button[aria-label="Fechar biografia"]');
+    if (x) x.addEventListener('click', fecharBio);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && bioAberta) fecharBio();
+    if (e.key === 'Tab' && bioAberta) {
+      var f = bioAberta.querySelectorAll('button, [href], [tabindex="-1"]');
+      var dlg = bioAberta.querySelector('[role="dialog"]');
+      if (dlg && !dlg.contains(document.activeElement)) { e.preventDefault(); dlg.focus(); }
+    }
+  });
+
+  /* --- Carrossel de professores no celular: indicador de posição --- */
+  var lista = document.querySelector('ul[aria-label="Professores do curso"]');
+  if (lista) {
+    var pontos = lista.parentNode.querySelectorAll('[aria-hidden="true"] > span');
+    lista.addEventListener('scroll', function () {
+      var primeiro = lista.firstElementChild;
+      var passo = primeiro.offsetWidth + (parseFloat(getComputedStyle(lista).columnGap) || 0);
+      var max = lista.scrollWidth - lista.clientWidth;
+      var i = lista.scrollLeft >= max - 2 ? pontos.length - 1 : Math.round(lista.scrollLeft / passo);
+      pontos.forEach(function (p, j) {
+        p.classList.toggle('w-6', j === i); p.classList.toggle('bg-(--curso-acento)', j === i);
+        p.classList.toggle('w-2', j !== i); p.classList.toggle('bg-pure-white/30', j !== i);
+      });
+    }, { passive: true });
+  }
 
   /* --- Conteúdo programático: sumário à esquerda, módulo escolhido à direita --- */
   var abas = Array.prototype.slice.call(document.querySelectorAll('[role="tab"][aria-controls="painel-programa"]'));
