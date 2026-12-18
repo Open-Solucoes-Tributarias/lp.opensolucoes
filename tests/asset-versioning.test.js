@@ -11,6 +11,7 @@ const PAGES = [
   'congresso',
   'curso/reforma-tributaria',
   'curso/retencoes-na-fonte',
+  'curso/retencoes-na-fonte-2027-in-2356',
   'consultoria',
   'consultoria/clinicas',
   'consultoria/zfm',
