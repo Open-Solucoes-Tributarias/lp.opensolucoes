@@ -5,7 +5,7 @@
 
 .lp-modal { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; background: rgba(1, 7, 24, 0.72); backdrop-filter: blur(4px); }
 .lp-modal[hidden] { display: none; }
-.lp-modal-cartao { position: relative; width: 100%; max-width: 448px; max-height: 90dvh; overflow: auto; border-radius: 16px; background: #fff; color: #010718; padding: 24px; outline: none; }
+.lp-modal-cartao { position: relative; width: 100%; max-height: 90dvh; overflow: auto; border-radius: 16px; background: #fff; color: #010718; padding: 24px; outline: none; }
 @media (min-width: 768px) { .lp-modal-cartao { padding: 36px; } }
 .lp-modal-fechar { position: absolute; top: 10px; right: 14px; border: 0; background: none; font-size: 28px; line-height: 1; color: #435873; cursor: pointer; }
 .lp-modal-etiqueta { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #1264ad; }
@@ -40,16 +40,32 @@
 #navbar[data-tema="claro"] .lp-nav-item:hover { color: #1264ad; }
 #navbar[data-tema="claro"] .lp-nav-sub { background: rgba(18, 100, 173, 0.8); }
 
-/* Primeira tela (desktop): da etiqueta ao botão "Tenho interesse" cabem na altura da janela */
+/* Primeira tela (desktop): a seção azul ocupa a janela inteira (o cabeçalho é fixo) e o conteúdo fica centralizado, em tamanho de destaque */
 @media (min-width: 1024px) {
-  #topo { padding-top: clamp(80px, 11vh, 120px); }
+  #topo { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: clamp(72px, 10vh, 100px); padding-bottom: clamp(16px, 3vh, 40px); }
+  #topo > div { width: 100%; }
   #topo .curso-module__rLfhLG__topo { display: none; }
-  #topo .curso-module__rLfhLG__grade { padding: clamp(8px, 2vh, 36px) 0 clamp(24px, 4.5vh, 64px); }
-  #topo h1 { font-size: clamp(32px, min(4.3vw, 6.3vh), 66px); }
-  #topo .curso-module__rLfhLG__sub { font-size: clamp(16px, min(1.65vw, 2.5vh), 25px); margin-top: clamp(8px, 1.8vh, 20px); }
-  #topo .curso-module__rLfhLG__quando { margin: clamp(12px, 2.8vh, 30px) 0; gap: 12px 36px; }
-  #topo .curso-module__rLfhLG__data { font-size: clamp(15px, 2.3vh, 21px); }
-  #topo .curso-module__rLfhLG__data span { font-size: clamp(12px, 1.8vh, 16px); }
-  #topo .curso-module__rLfhLG__data svg { width: clamp(24px, 3.6vh, 32px); height: auto; }
-  #topo .curso-module__rLfhLG__acoes { font-size: clamp(14px, 2.1vh, 17px); }
+  #topo .curso-module__rLfhLG__grade { padding: 0; }
+  #topo .curso-module__rLfhLG__etiqueta { font-size: clamp(14px, 2.1vh, 18px); }
+  #topo h1 { font-size: clamp(34px, min(4.7vw, 7.8vh), 78px); }
+  #topo .curso-module__rLfhLG__sub { font-size: clamp(17px, min(1.8vw, 2.9vh), 28px); margin-top: clamp(10px, 2vh, 22px); }
+  #topo .curso-module__rLfhLG__quando { margin: clamp(16px, 3.4vh, 36px) 0; gap: 12px 40px; }
+  #topo .curso-module__rLfhLG__data { font-size: clamp(15px, min(2.4vh, 1.35vw), 22px); gap: 12px; }
+  #topo .curso-module__rLfhLG__data span { font-size: clamp(12px, min(1.9vh, 1.05vw), 16px); }
+  #topo .curso-module__rLfhLG__data svg { width: clamp(26px, 4vh, 36px); height: auto; }
+  #topo .mb-5 > p:first-child { font-size: clamp(19px, min(3.3vh, 1.95vw), 29px); }
+  #topo .mb-5 > p + p { font-size: clamp(11px, min(1.7vh, 0.9vw), 14px); padding: 6px 14px; }
+  #topo .curso-module__rLfhLG__acoes { font-size: clamp(15px, 2.4vh, 19px); }
+  #topo .curso-module__rLfhLG__acoes > button:first-child { font-size: clamp(16px, 2.6vh, 21px); padding-top: clamp(12px, 2.2vh, 20px); padding-bottom: clamp(12px, 2.2vh, 20px); }
+}
+
+/* Rodapé oficial na proporção das demais páginas do site (a escala do restante da LP não se aplica a ele) */
+#footer { zoom: var(--zf, 1); }
+
+/* Formulário: cartão mais largo, campos lado a lado */
+.lp-modal-cartao { max-width: 640px; }
+@media (min-width: 640px) {
+  #leadForm { grid-template-columns: 1fr 1fr; column-gap: 16px; }
+  #field-email, #leadForm .lp-modal-enviar, #leadForm .lp-modal-privacidade, #leadForm .lead-form-error { grid-column: 1 / -1; }
+}
 }

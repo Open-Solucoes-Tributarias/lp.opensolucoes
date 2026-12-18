@@ -137,7 +137,7 @@ window.OpenLeadForms.init({
   submitText: 'Enviar',
   loadingText: 'Enviando...',
   rdToken: 'fde56b5029b7f481d3f10fecb3f1de85',
-  rdIdentifier: 'lp-retencoes-na-fonte-2027-in-2356',
+  get rdIdentifier() { return window.LP_RD_ID || 'lp-retencoes-na-fonte-2027-in-2356'; },
   fields: { name: 'f-nome', phone: 'f-whats', email: 'f-email', setor: 'f-setor', instituicao: 'f-instituicao' },
   errorFields: { name: 'field-nome', phone: 'field-whats', email: 'field-email', setor: 'field-setor', instituicao: 'field-instituicao' }
 });

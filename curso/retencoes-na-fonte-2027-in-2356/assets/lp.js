@@ -30,6 +30,14 @@
     });
   }
 
+  /* --- Rodapé: mantém a proporção de fonte das demais páginas (anula a escala do restante da LP) --- */
+  function escalaRodape() {
+    var raiz = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    document.documentElement.style.setProperty('--zf', String(16 / raiz));
+  }
+  escalaRodape();
+  window.addEventListener('resize', escalaRodape);
+
   /* --- Barra do topo: escura sobre seções escuras, clara sobre as claras --- */
   var barra = document.getElementById('navbarBarra');
   var logo = document.getElementById('navbarLogo');
@@ -157,6 +165,7 @@
   function abrir(botao) {
     origem = botao;
     var proposta = botao.getAttribute('data-cta') === 'proposta';
+    window.LP_RD_ID = proposta ? 'lp-retencoes-na-fonte-2027-in-2356-proposta' : 'lp-retencoes-na-fonte-2027-in-2356';
     titulo.textContent = proposta ? 'Proposta para minha instituição' : 'Tenho interesse';
     sub.textContent = proposta
       ? 'Preencha seus dados e nossa equipe envia uma proposta para a sua instituição.'
