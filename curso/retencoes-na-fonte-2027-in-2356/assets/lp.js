@@ -30,14 +30,6 @@
     });
   }
 
-  /* --- Rodapé: mantém a proporção de fonte das demais páginas (anula a escala do restante da LP) --- */
-  function escalaRodape() {
-    var raiz = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-    document.documentElement.style.setProperty('--zf', String(16 / raiz));
-  }
-  escalaRodape();
-  window.addEventListener('resize', escalaRodape);
-
   /* --- Barra do topo: escura sobre seções escuras, clara sobre as claras --- */
   var barra = document.getElementById('navbarBarra');
   var logo = document.getElementById('navbarLogo');

@@ -83,6 +83,11 @@ Ao criar ou editar qualquer página neste repositório, certifique-se de seguir 
     > ⚠️ O `<base href>` deve vir **antes de qualquer link, script ou src** para garantir que todos os caminhos relativos sejam resolvidos corretamente.
 *   Sempre forneça a propriedade `alt` descritiva para imagens.
 
+### Rodapé padrão (obrigatório em toda LP)
+*   Toda LP usa o **mesmo rodapé do site** (`opensolucoestributarias.com.br`), com todos os links. Fonte única: `assets/footer/footer.html` + `assets/footer/footer.css` (escopado em `#footer`, em px, sem Tailwind e sem depender do CSS da página).
+*   Em uma LP nova: crie a página com um `<footer></footer>` no fim do `<body>` e rode `node scripts/sync-footer.js`. O script troca o rodapé pelo padrão e liga o `footer.css?v=` no `<head>`. Para mudar o rodapé de todas as LPs, edite `footer.html`/`footer.css`, atualize o `VERSAO` em `scripts/sync-footer.js` e rode o script de novo.
+*   `tests/footer-padrao.test.js` falha se alguma LP estiver com rodapé diferente do padrão.
+
 ### Performance e Acessibilidade:
 *   Adicione atributos `width` e `height` em todas as tags `<img>` para evitar instabilidade de layout (CLS - Cumulative Layout Shift).
 *   Carregue fontes de forma otimizada usando `font-display: swap` no CSS.
