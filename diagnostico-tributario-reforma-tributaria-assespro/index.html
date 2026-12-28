@@ -10,7 +10,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#3d4399;--blue:#3a9bf0;--blue2:#2f86e8;--sky:#d9efff;--bg:#f4f4f4;--card:#fff;--ink:#222;--mut:#555;--line:#cfe3f7;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171f;--card:#1d222d;--ink:#eef2f8;--mut:#b3bccb;--line:#2c4a6b;--sky:#1d3550;color-scheme:dark}}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--card);color:var(--ink);font:400 17px/1.6 "Roboto Condensed",Arial,sans-serif}
@@ -31,7 +30,6 @@ section{padding:72px 0}
 .logos{display:flex;align-items:center;gap:18px;font-family:Manrope,sans-serif}
 .lo{font-weight:800;font-size:22px;letter-spacing:-.5px;font-style:italic;color:var(--ink)}.lo small{display:block;font:400 8px/1 "Roboto Condensed";letter-spacing:.5px;font-style:normal;color:var(--mut)}
 .lo-img{display:block;height:40px;width:auto}
-@media (prefers-color-scheme:dark){.lo-img{filter:brightness(0) invert(1)}}
 .la{font-weight:800;font-size:20px;color:var(--navy)}.la small{display:block;font:400 9px/1 Manrope;letter-spacing:3px;color:var(--navy)}
 .top .btn{padding:10px 20px;font-size:14px}
 /* hero */
@@ -109,13 +107,10 @@ input,select{width:100%;padding:12px 14px;border:1px solid #b9cfe6;border-radius
 .price h2{color:#fff}
 .tag{display:table;margin:0 auto 34px;background:#fff;color:#222;font:600 13px Manrope;padding:10px 24px;border-radius:999px}
 .pr{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.pbox{background:var(--card);color:var(--ink);border-radius:12px;padding:32px 22px;text-align:center;position:relative}
-.pbox.hot{outline:4px solid #ffd54a}
-.pbox em{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#ffd54a;color:#222;font:800 12px Manrope;font-style:normal;padding:5px 14px;border-radius:999px;white-space:nowrap}
-.pbox h3{font-size:20px;font-weight:800}
-.old{text-decoration:line-through;text-decoration-color:#d33;color:var(--mut);margin-top:14px;font-size:20px}
-.now{font:800 clamp(48px,6vw,68px)/1 "Roboto Condensed";color:var(--blue2);margin:4px 0 20px}.now small{font-size:22px;vertical-align:top;margin:0 4px}
-.pbox .btn{width:100%;padding:14px 10px;font-size:15px}
+.pbox{background:var(--card);color:var(--ink);border-radius:12px;padding:32px 24px;display:flex;align-items:center;justify-content:center;gap:12px}
+.pbox .ic{flex:none;margin:0}
+.pbox h3{font-size:20px;font-weight:700}
+.cta{text-align:center;margin-top:32px}.cta .btn{font-size:18px;padding:16px 40px}
 .note{text-align:center;margin-top:28px;font-size:18px}
 /* dif */
 .dif{max-width:900px;margin:36px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -147,7 +142,7 @@ footer a{color:inherit;font-weight:700}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
-<meta name="description" content="Diagnóstico tributário individual por CNPJ para medir o impacto da Reforma Tributária. Relatório em até 60 dias e condição exclusiva para assinantes Assespro.">
+<meta name="description" content="Diagnóstico tributário individual por CNPJ para medir o impacto da Reforma Tributária. Relatório em até 60 dias e condições especiais para associados Assespro.">
 <link rel="canonical" href="https://pagina.opensolucoestributarias.com.br/diagnostico-tributario-reforma-tributaria-assespro">
 <link rel="icon" type="image/svg+xml" href="assets/favicon-blue.svg" media="(prefers-color-scheme: light)">
 <link rel="icon" type="image/svg+xml" href="assets/favicon-white.svg" media="(prefers-color-scheme: dark)">
@@ -255,9 +250,9 @@ fbq('track', 'ViewContent', {content_name: 'Diagnostico Tributario Assespro', co
  <h2>Público-alvo</h2>
  
  <div class="pub">
-  <div class="pc"><img src="assets/publico-simples.jpg" alt=""><h3>Empresas do Simples Nacional</h3><a class="btn" href="#investimento">Contratar</a></div>
-  <div class="pc"><img src="assets/publico-presumido.jpg" alt=""><h3>Empresas do Lucro Presumido</h3><a class="btn" href="#investimento">Contratar</a></div>
-  <div class="pc"><img src="assets/publico-real.jpg" alt=""><h3>Empresas do Lucro Real</h3><a class="btn" href="#investimento">Contratar</a></div>
+  <div class="pc"><img src="assets/publico-simples.jpg" alt=""><h3>Empresas do Simples Nacional</h3><a class="btn" href="#investimento" data-plano="Simples Nacional">Contratar</a></div>
+  <div class="pc"><img src="assets/publico-presumido.jpg" alt=""><h3>Empresas do Lucro Presumido</h3><a class="btn" href="#investimento" data-plano="Lucro Presumido">Contratar</a></div>
+  <div class="pc"><img src="assets/publico-real.jpg" alt=""><h3>Empresas do Lucro Real</h3><a class="btn" href="#investimento" data-plano="Lucro Real">Contratar</a></div>
  </div>
 </div></section>
 
@@ -277,13 +272,14 @@ fbq('track', 'ViewContent', {content_name: 'Diagnostico Tributario Assespro', co
 
 <section class="price" id="investimento"><div class="wrap">
  <h2>Investimento</h2>
- <div class="tag">Valor exclusivo para assinantes Assespro</div>
+ <div class="tag">Condições especiais para associados Assespro</div>
  <div class="pr">
-  <div class="pbox"><h3>SIMPLES NACIONAL</h3><div class="old">R$ 2.000,00</div><div class="now"><small>R$</small>1.500<small>,00</small></div><a class="btn" href="#contato" data-plano="Simples Nacional">Contratar diagnóstico</a></div>
-  <div class="pbox hot"><h3>LUCRO PRESUMIDO</h3><div class="old">R$ 2.500,00</div><div class="now"><small>R$</small>2.000<small>,00</small></div><a class="btn" href="#contato" data-plano="Lucro Presumido">Contratar diagnóstico</a></div>
-  <div class="pbox"><h3>LUCRO REAL</h3><div class="old">R$ 3.000,00</div><div class="now"><small>R$</small>2.500<small>,00</small></div><a class="btn" href="#contato" data-plano="Lucro Real">Contratar diagnóstico</a></div>
+  <div class="pbox"><span class="ic" aria-hidden="true">✓</span><h3>Simples Nacional</h3></div>
+  <div class="pbox"><span class="ic" aria-hidden="true">✓</span><h3>Lucro Presumido</h3></div>
+  <div class="pbox"><span class="ic" aria-hidden="true">✓</span><h3>Lucro Real</h3></div>
  </div>
- <p class="note">Condição especial: valor significativamente inferior ao praticado para análises individuais por CNPJ.</p>
+ <p class="note">O valor é definido individualmente para cada CNPJ, considerando a condição de associado Assespro.</p>
+ <p class="cta"><a class="btn white" href="#contato">Quero meu diagnóstico</a></p>
 </div></section>
 
 <section class="gray" id="diferencial"><div class="wrap">
@@ -307,7 +303,7 @@ fbq('track', 'ViewContent', {content_name: 'Diagnostico Tributario Assespro', co
  <ul class="checks" style="margin-bottom:0">
   <li>Relatório de diagnóstico tributário em até 60 dias.</li>
   <li>Suporte especializado por até 30 dias após a entrega.</li>
-  <li>Valor exclusivo para assinantes Assespro.</li>
+  <li>Condições especiais para associados Assespro.</li>
  </ul>
 </div><form class="form" id="contato">
   <h3>Fale conosco</h3>
